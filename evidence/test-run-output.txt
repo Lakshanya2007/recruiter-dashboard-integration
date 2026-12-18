@@ -1,0 +1,21 @@
+test_T01_valid_submission_hire_and_withdrawals_from_all_active_pre_hire_states (test_workflow.RecruitmentWorkflowTestCase.test_T01_valid_submission_hire_and_withdrawals_from_all_active_pre_hire_states)
+T01: Valid submission, full hire lifecycle, and withdrawal from all 6 active pre-hire states. ... ok
+test_T02_missing_required_application_information (test_workflow.RecruitmentWorkflowTestCase.test_T02_missing_required_application_information)
+T02: Missing job_id on draft creation or missing cover_note on submission is rejected. ... ok
+test_T03_invalid_state_transitions_and_terminal_locks (test_workflow.RecruitmentWorkflowTestCase.test_T03_invalid_state_transitions_and_terminal_locks)
+T03: Disallowed transitions, role mismatches, and terminal state exits are blocked. ... ok
+test_T04_viewer_cannot_change_application_status (test_workflow.RecruitmentWorkflowTestCase.test_T04_viewer_cannot_change_application_status)
+T04: Viewer role is strictly read-only and cannot change status or be assigned as reviewer. ... ok
+test_T05_candidate_cannot_modify_another_candidates_application (test_workflow.RecruitmentWorkflowTestCase.test_T05_candidate_cannot_modify_another_candidates_application)
+T05: Candidate B cannot edit, discard, transition, or inspect Candidate A's application. ... ok
+test_T06_candidate_discards_own_draft_with_audit_log_and_no_extra_state (test_workflow.RecruitmentWorkflowTestCase.test_T06_candidate_discards_own_draft_with_audit_log_and_no_extra_state)
+T06: Discarding DRAFT sets discarded_at, logs DRAFT_DISCARDED, and keeps exactly 11 states. ... ok
+test_T07_duplicate_active_application_and_reapplication_rules (test_workflow.RecruitmentWorkflowTestCase.test_T07_duplicate_active_application_and_reapplication_rules)
+T07: Duplicate active/HIRED blocked; different job allowed; re-apply allowed after WITHDRAWN, REJECTED, OFFER_DECLINED, and discarded DRAFT. ... ok
+test_T08_practice_dataset_preservation_and_db_integrity (test_workflow.RecruitmentWorkflowTestCase.test_T08_practice_dataset_preservation_and_db_integrity)
+T08: original_data unchanged, working_data matches verbatim, and reference rows never leak into live apps. ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.761s
+
+OK

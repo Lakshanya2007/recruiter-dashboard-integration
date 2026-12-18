@@ -1,0 +1,5 @@
+{
+  "name": "SWYNEX Recruitment Portal Simulator",
+  "description": "Recruitment portal workflow simulator with 11-state lifecycle, strict role-based permissions, audit history, and reference practice dataset.",
+  "requestFramePermissions": []
+}

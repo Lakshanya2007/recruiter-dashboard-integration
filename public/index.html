@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWYNEX Recruitment Portal Simulator — Task 1</title>
+  <meta name="description" content="Recruitment portal workflow simulator with 11-state lifecycle, strict role-based permissions, audit history, and reference practice dataset." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">SWYNEX Internship · Task 1</span>
+        <h1>Recruitment Portal Simulator</h1>
+      </div>
+
+      <div class="actor-bar">
+        <label for="userSelect">Active Simulated User</label>
+        <div class="actor-controls">
+          <select id="userSelect" aria-label="Active Simulated User"></select>
+          <span id="roleBadge" class="role-badge">—</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <button class="tab-btn active" data-tab="workspace">Role Workspace</button>
+      <button class="tab-btn" data-tab="reference">Reference Practice Data (24)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="alertBox" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <!-- Role-specific workspace -->
+    <section id="workspaceTab" class="tab-panel active">
+      <div id="roleBanner" class="info-banner"></div>
+
+      <!-- Candidate Screen -->
+      <div id="candidateView" class="role-screen hidden">
+        <div class="grid-two">
+          <section class="card">
+            <div class="card-header">
+              <h2>Available Jobs</h2>
+              <span class="muted">Create a DRAFT for any open position</span>
+            </div>
+            <div id="candidateJobsList" class="stack"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2>My Applications</h2>
+              <span class="muted">Owned by active candidate only</span>
+            </div>
+            <div id="candidateAppsList" class="stack"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Recruiter Screen -->
+      <section id="recruiterView" class="role-screen hidden card">
+        <div class="card-header">
+          <div>
+            <h2>Recruiter Review Pipeline</h2>
+            <p class="muted">Private DRAFT applications are hidden until submitted by the candidate.</p>
+          </div>
+          <div class="filter-bar">
+            <label for="recruiterFilter">Filter State:</label>
+            <select id="recruiterFilter">
+              <option value="ALL">All Submitted / Active / Closed</option>
+              <option value="SUBMITTED">SUBMITTED</option>
+              <option value="UNDER_REVIEW">UNDER_REVIEW</option>
+              <option value="SHORTLISTED">SHORTLISTED</option>
+              <option value="INTERVIEW_SCHEDULED">INTERVIEW_SCHEDULED</option>
+              <option value="OFFER_EXTENDED">OFFER_EXTENDED</option>
+              <option value="OFFER_ACCEPTED">OFFER_ACCEPTED</option>
+              <option value="HIRED">HIRED</option>
+              <option value="REJECTED">REJECTED</option>
+              <option value="OFFER_DECLINED">OFFER_DECLINED</option>
+              <option value="WITHDRAWN">WITHDRAWN</option>
+            </select>
+          </div>
+        </div>
+        <div id="recruiterAppsList" class="stack"></div>
+      </section>
+
+      <!-- Viewer Screen -->
+      <section id="viewerView" class="role-screen hidden card">
+        <div class="card-header">
+          <div>
+            <h2>Viewer Read-Only Dashboard</h2>
+            <p class="muted">Viewers can inspect submitted applications and audit history, but cannot perform any changes.</p>
+          </div>
+          <span class="pill pill-readonly">Read-Only Enforced</span>
+        </div>
+        <div id="viewerAppsList" class="stack"></div>
+      </section>
+
+      <!-- Admin Screen -->
+      <div id="adminView" class="role-screen hidden">
+        <div class="grid-two">
+          <section class="card">
+            <div class="card-header">
+              <h2>Create Synthetic User</h2>
+            </div>
+            <form id="createUserForm" class="form-stack">
+              <label>
+                Full Name
+                <input type="text" name="full_name" placeholder="[SYNTHETIC] New User" required />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="new.user@example.test" required />
+              </label>
+              <label>
+                Role
+                <select name="role" required>
+                  <option value="candidate">candidate</option>
+                  <option value="recruiter">recruiter</option>
+                  <option value="viewer">viewer</option>
+                  <option value="admin">admin</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn-primary">Create User</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h2>Create Synthetic Job</h2>
+            </div>
+            <form id="createJobForm" class="form-stack">
+              <label>
+                Job Title
+                <input type="text" name="title" placeholder="[SYNTHETIC] Software Engineer Intern" required />
+              </label>
+              <label>
+                Department
+                <input type="text" name="department" placeholder="Engineering" />
+              </label>
+              <label>
+                Initial Job Status
+                <select name="job_status">
+                  <option value="open">open</option>
+                  <option value="closed">closed</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn-primary">Create Job</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card mt-16">
+          <div class="card-header">
+            <h2>Manage Jobs</h2>
+          </div>
+          <div id="adminJobsList" class="stack"></div>
+        </section>
+
+        <section class="card mt-16">
+          <div class="card-header">
+            <div>
+              <h2>Assign Recruiter Reviewers</h2>
+              <p class="muted">Only users with role <code>recruiter</code> can be assigned. Admins cannot bypass workflow transitions.</p>
+            </div>
+          </div>
+          <div id="adminAppsList" class="stack"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Reference Data Tab -->
+    <section id="referenceTab" class="tab-panel hidden card">
+      <div class="card-header">
+        <div>
+          <h2>Supplied Practice Dataset (Reference / Test Data Only)</h2>
+          <p class="muted">
+            Loaded read-only from <code>working_data/practice-data.csv</code> (original files in <code>original_data/</code> remain untouched).
+            These 24 records are <strong>not</strong> live portal applications; placeholder values such as <code>Submitted Date 1</code>–<code>5</code> and <code>open</code>/<code>pending</code>/<code>closed</code> are preserved verbatim without inventing candidate IDs, job IDs, or dates.
+          </p>
+        </div>
+        <span id="referenceCountBadge" class="pill">0 rows</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>application_id</th>
+              <th>role</th>
+              <th>status</th>
+              <th>submitted_date</th>
+              <th>reviewer_role</th>
+            </tr>
+          </thead>
+          <tbody id="referenceTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Audit History Modal -->
+  <div id="historyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="historyModalTitle">Application Audit History</h3>
+        <button id="closeHistoryModal" class="btn btn-ghost" type="button">Close</button>
+      </div>
+      <div id="historyModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
