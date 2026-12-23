@@ -1,4 +1,4 @@
-# Recruitment Portal Simulator (SWYNEX Internship — Task 1 & Task 2)
+# Recruitment Portal Simulator (Internship Tasks 1, 2 & 3)
 
 A self-contained, local/sandbox **Recruitment Portal Simulator** implementing the approved 11-state candidate application workflow (Task 1) and the full RESTful **Application API** (Task 2) with strict role-based permissions, ownership enforcement, duplicate-application prevention, immutable audit logging, and strict separation of supplied reference practice data.
 
@@ -282,3 +282,33 @@ Executing `npm test` ran **9/9 automated tests** against a live HTTP Express ser
 - `T03` (`PASS`): Constraint violations (duplicate `application_id`, reserved `APPLICATION-0001`, duplicate active/`HIRED` application, closed job) rejected with HTTP `409`; invalid transitions/terminal locks (`409`), unauthorized role/ownership attempts (`403`/`400`), and 24-row dataset isolation verified.
 
 See `evidence/task2/validation-results.csv` and `evidence/task2/test-run-output.txt` for full recorded evidence.
+---
+
+## Task 3: Recruiter Dashboard Integration
+
+### Objective
+Integrated a recruiter dashboard to support application review and recruitment workflow management.
+
+### Key Features
+- Application listing for recruiters.
+- Status-based filtering.
+- Application review workflow.
+- Reviewer assignment display.
+- Valid application status transitions.
+- Application audit log access.
+
+### Validation
+The recruiter workflow was manually verified using synthetic application APP-0001.
+
+| Validation | Result |
+|---|---|
+| View submitted application | Passed |
+| Start application review | Passed |
+| Shortlist application | Passed |
+
+Existing automated API test suite: **9 passed, 0 failed**.
+
+### Run the Project
+```bash
+npm install
+npm run dev
