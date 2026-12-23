@@ -19,8 +19,7 @@ Integrate a recruiter dashboard into the Recruitment Portal Simulator to help re
 - TypeScript
 - Express.js
 - HTML, CSS, and JavaScript
-- SQLite / existing application data layer
-
+- In-memory Map/Array data store (synthetic demo data)
 ## 4. Manual Validation
 
 | Test Case | Expected Result | Observed Result |
