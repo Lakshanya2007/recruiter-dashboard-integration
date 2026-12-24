@@ -1,4 +1,4 @@
-# Recruitment Portal Simulator (Internship Tasks 1, 2 & 3)
+# Recruitment Portal Simulator (Internship Tasks 1, 2, 3 & 4)
 
 A self-contained, local/sandbox **Recruitment Portal Simulator** implementing the approved 11-state candidate application workflow (Task 1) and the full RESTful **Application API** (Task 2) with strict role-based permissions, ownership enforcement, duplicate-application prevention, immutable audit logging, and strict separation of supplied reference practice data.
 
@@ -40,18 +40,18 @@ Build and validate the **Application API** layer on top of Task 1's Recruitment 
 │       └── styles.css                       # Portal styling
 ├── tests/
 │   └── application_api.test.ts              # Automated Task 1 & Task 2 HTTP API test suite
-├── original_data/                           # IMMUTABLE supplied reference files (never modified)
+├── original_data/                           # IMMUTABLE supplied reference files
 │   ├── data-dictionary.csv
 │   ├── mock-input.json
 │   ├── practice-data.csv
 │   └── validation-template.csv
 ├── working_data/
-│   ├── practice-data.csv                    # Verbatim working copy of the 24 reference rows
-│   └── validation-template.csv              # Populated Task 2 working validation template
+│   ├── practice-data.csv                    # Verbatim working copy of 24 reference rows
+│   └── validation-template.csv              # Task 2 working validation template
 ├── documentation/
 │   ├── initial-analysis-report.md            # Task 1 design & data analysis report
-│   ├── task2-application-api-report.md       # Task 2 Application API implementation report
-│   └── task3-recruiter-dashboard-report.md   # Task 3 Recruiter Dashboard implementation report
+│   ├── task2-application-api-report.md       # Task 2 API implementation report
+│   └── task3-recruiter-dashboard-report.md   # Task 3 dashboard implementation report
 ├── evidence/
 │   ├── test-run-output.txt                   # Task 1 test run output
 │   ├── validation-results.csv                # Task 1 validation results
@@ -60,12 +60,17 @@ Build and validate the **Application API** layer on top of Task 1's Recruitment 
 │   │   ├── test-run-output.txt
 │   │   ├── api-examples.md
 │   │   └── validation-results.csv
-│   └── task3/
-│       └── validation-results.md             # Task 3 validation and audit log evidence
+│   ├── task3/
+│   │   └── validation-results.md             # Task 3 validation evidence
+│   └── task4/
+│       ├── validation-results.md             # Task 4 live API validation
+│       ├── automated-test-output.txt         # Automated test results
+│       ├── build-output.txt                  # Build verification
+│       ├── lint-output.txt                   # Type-check verification
+│       └── task4-demo-dashboard.png          # Demo dashboard screenshot
 ├── package.json
 ├── tsconfig.json
 └── .env.example
-```
 
 ## Setup & Running Locally
 
@@ -310,6 +315,70 @@ The recruiter workflow was manually verified using synthetic application APP-000
 Existing automated API test suite: **9 passed, 0 failed**.
 
 ### Run the Project
+
 ```bash
 npm install
 npm run dev
+```
+
+Open `http://localhost:3000` in your browser.
+
+---
+
+## Task 4: Testing and Demo Deployment
+
+### Objective
+
+Test the integrated Recruitment Portal, validate invalid workflow transitions and unauthorized access, and prepare a reproducible local demo with supporting evidence.
+
+### Validation Results
+
+The local demo was tested using synthetic application data.
+
+| Test ID | Validation | Expected Result | Observed Result |
+|---|---|---|---|
+| T01 | Create a synthetic application | HTTP 201 | PASS |
+| T02 | Submit request without user identity | HTTP 400 | PASS |
+| T03 | Attempt invalid status transition | HTTP 409 | PASS |
+| T04 | Viewer attempts status update | HTTP 403 | PASS |
+| T05 | Verify state after rejected requests | Status remains unchanged | PASS |
+
+Additional checks:
+- Health endpoint returned HTTP 200.
+- Reference data endpoint returned all 24 supplied records.
+- Original reference data remained isolated from synthetic applications.
+- Existing automated API test suite completed with 9 passed and 0 failed.
+- TypeScript build completed successfully.
+- Type-check verification completed successfully.
+
+### Evidence
+
+Task 4 validation records, automated test output, build output, type-check output, and the demo dashboard screenshot are available in `evidence/task4/`.
+
+### Assumptions and Limitations
+
+- Testing was performed in a local GitHub Codespaces environment.
+- Synthetic users and applications were used for validation.
+- User identity is simulated through request headers and is not production authentication.
+- Application data is stored in memory and resets when the server restarts.
+- The demo is intended for local/sandbox evaluation, not production deployment.
+- The existing automated test suite covers the Task 1 and Task 2 API functionality. Task 4 validation also includes the separately documented live HTTP checks.
+
+### Reproduction
+
+To reproduce the local demo:
+
+```bash
+npm install
+npm run dev
+```
+
+Run the existing automated tests and verification commands:
+
+```bash
+npm test
+npm run build
+npm run lint
+```
+
+See `evidence/task4/validation-results.md` for the recorded live validation results.
