@@ -49,22 +49,23 @@ Build and validate the **Application API** layer on top of Task 1's Recruitment 
 │   ├── practice-data.csv                    # Verbatim working copy of the 24 reference rows
 │   └── validation-template.csv              # Populated Task 2 working validation template
 ├── documentation/
-│   ├── initial-analysis-report.md           # Task 1 design & data analysis report
-│   └── task2-application-api-report.md      # Task 2 Application API implementation report
+│   ├── initial-analysis-report.md            # Task 1 design & data analysis report
+│   ├── task2-application-api-report.md       # Task 2 Application API implementation report
+│   └── task3-recruiter-dashboard-report.md   # Task 3 Recruiter Dashboard implementation report
 ├── evidence/
-│   ├── test-run-output.txt                  # Task 1 test run output
-│   ├── validation-results.csv               # Task 1 validation results
-│   └── task2/
-│       ├── README.md                        # Task 2 evidence index & screenshot capture checklist
-│       ├── test-run-output.txt              # Verbatim Task 2 `npm test` execution output
-│       ├── api-examples.md                  # Captured live HTTP request/response examples
-│       └── validation-results.csv           # Recorded Task 2 validation results (T01–T09)
+│   ├── test-run-output.txt                   # Task 1 test run output
+│   ├── validation-results.csv                # Task 1 validation results
+│   ├── task2/
+│   │   ├── README.md
+│   │   ├── test-run-output.txt
+│   │   ├── api-examples.md
+│   │   └── validation-results.csv
+│   └── task3/
+│       └── validation-results.md             # Task 3 validation and audit log evidence
 ├── package.json
 ├── tsconfig.json
 └── .env.example
 ```
-
----
 
 ## Setup & Running Locally
 
