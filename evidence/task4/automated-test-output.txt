@@ -1,0 +1,23 @@
+
+> recruitment-portal-simulator@1.0.0 test
+> tsx --test tests/*.test.ts
+
+▶ SWYNEX Recruitment Portal Simulator — Task 1 & Task 2 API Suite
+  [32m✔ 1. Successful application creation (DRAFT and direct SUBMITTED) returns HTTP 201 [90m(110.471432ms)[39m[39m
+  [32m✔ 2. Successful application listing with role visibility, draft privacy, filters, and empty array [90m(87.62634ms)[39m[39m
+  [32m✔ 3. Successful application status retrieval via GET /api/applications/:id/status [90m(44.455156ms)[39m[39m
+  [32m✔ 4. Successful valid status updates via PATCH /status and POST /transition + withdrawals across all 6 pre-hire states [90m(83.613715ms)[39m[39m
+  [32m✔ 5. Missing required input returns HTTP 400 without corrupting state [90m(13.459868ms)[39m[39m
+  [32m✔ 6. Duplicate application ID, reserved reference ID, duplicate active/HIRED, and re-application rules [90m(84.825803ms)[39m[39m
+  [32m✔ 7. Invalid status transitions and terminal state locks return HTTP 409 [90m(25.221238ms)[39m[39m
+  [32m✔ 8. Unauthorized roles and cross-candidate access are rejected with HTTP 403 / 400 [90m(15.523128ms)[39m[39m
+  [32m✔ 9. Original 24 practice records remain untouched, isolated, and workflow keeps 11 states [90m(24.550965ms)[39m[39m
+[32m✔ SWYNEX Recruitment Portal Simulator — Task 1 & Task 2 API Suite [90m(495.274598ms)[39m[39m
+[34mℹ tests 9[39m
+[34mℹ suites 1[39m
+[34mℹ pass 9[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 891.040489[39m
