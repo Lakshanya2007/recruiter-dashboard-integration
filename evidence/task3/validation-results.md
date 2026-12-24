@@ -27,3 +27,15 @@ Note: These are existing API tests, not a separate Task 3-specific automated tes
 ## Evidence Notes
 
 The three manual validation cases above were performed using the recruiter dashboard with synthetic demo data. The observed results were recorded during manual testing.
+### Additional Verification: Audit Log
+
+The audit log was manually verified after completing the recruiter workflow.
+
+| Event | Actor | Result |
+|---|---|---|
+| DRAFT created | Candidate One | Passed |
+| DRAFT → SUBMITTED | Candidate One | Passed |
+| SUBMITTED → UNDER_REVIEW | Recruiter One | Passed |
+| UNDER_REVIEW → SHORTLISTED | Recruiter One | Passed |
+
+All four events were recorded in the correct sequence with the corresponding synthetic actor and timestamp.
